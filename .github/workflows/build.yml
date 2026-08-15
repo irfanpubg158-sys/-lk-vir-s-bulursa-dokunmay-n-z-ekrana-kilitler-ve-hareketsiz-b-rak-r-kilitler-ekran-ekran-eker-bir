@@ -1,0 +1,28 @@
+name: Build EXE
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Python Kur
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+
+      - name: Kütüphaneleri Kur
+        run: pip install pyinstaller opencv-python pillow
+
+      - name: EXE Yap
+        run: pyinstaller --onefile --noconsole kilit.py
+
+      - name: EXE'yi Yükle
+        uses: actions/upload-artifact@v3
+        with:
+          name: kilit-exe
+          path: dist/kilit.exe
